@@ -3,6 +3,11 @@ name: Parents Auto Reminder
 on:
   workflow_dispatch:
     inputs:
+      bucket_minutes:
+        description: "时间桶宽度（分钟，需与 cron-job 频率一致，默认 30；改为每小时跑则填 60）"
+        required: false
+        default: "30"
+        type: string
       mock_datetime:
         description: "模拟北京时间（格式 YYYY-MM-DD HH:MM，留空则使用真实时间）"
         required: false
@@ -39,6 +44,7 @@ jobs:
         env:
           PYTHONUTF8: "1"
           ALL_SECRETS: ${{ toJSON(secrets) }}
+          BUCKET_MINUTES: ${{ github.event.inputs.bucket_minutes || '30' }}
           MOCK_DATETIME: ${{ github.event.inputs.mock_datetime }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           FORCE_ID: ${{ github.event.inputs.force_id }}
