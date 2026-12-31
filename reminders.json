@@ -1,0 +1,68 @@
+[
+  {
+    "id": "dad_daily_medicine",
+    "name": "晚间吃药提醒",
+    "enabled": true,
+    "to_secrets": ["PUSHPLUS_TO_DAD"],
+    "time": "20:00",
+    "schedule": {
+      "type": "daily"
+    },
+    "title": "💊 晚间吃药提醒",
+    "content": "晚上 8 点啦，记得按时吃药，多喝点温水。"
+  },
+  {
+    "id": "mom_monthly_dressing",
+    "name": "定期换药提醒",
+    "enabled": true,
+    "to_secrets": ["PUSHPLUS_TO_MOM"],
+    "time": "09:00",
+    "schedule": {
+      "type": "monthly",
+      "days": [15, 30],
+      "fallback_month_end": true
+    },
+    "title": "🩹 今日换药提醒",
+    "content": "今天是定期换药的日子，记得按时更换并注意卫生。"
+  },
+  {
+    "id": "both_weekly_check",
+    "name": "每周健康打卡",
+    "enabled": false,
+    "to_secrets": ["PUSHPLUS_TO_DAD", "PUSHPLUS_TO_MOM"],
+    "time": "08:30",
+    "schedule": {
+      "type": "weekly",
+      "weekdays": [1, 4]
+    },
+    "title": "🩺 测血压提醒",
+    "content": "早上好，今天记得量一下血压并做好记录。"
+  },
+  {
+    "id": "interval_example",
+    "name": "每隔N天提醒示例",
+    "enabled": false,
+    "to_secrets": ["PUSHPLUS_TO_DAD"],
+    "time": "10:00",
+    "schedule": {
+      "type": "interval",
+      "start_date": "2026-01-01",
+      "every_days": 14
+    },
+    "title": "📅 定期事项提醒",
+    "content": "到了每两周一次的定期安排，请按计划处理。"
+  },
+  {
+    "id": "once_example",
+    "name": "单次事项提醒示例",
+    "enabled": false,
+    "to_secrets": ["PUSHPLUS_TO_DAD", "PUSHPLUS_TO_MOM"],
+    "time": "08:00",
+    "schedule": {
+      "type": "once",
+      "date": "2026-03-10"
+    },
+    "title": "🏥 今日出行提醒",
+    "content": "今天上午有预约安排，出门记得带好证件和雨伞。"
+  }
+]

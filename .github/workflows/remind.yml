@@ -1,0 +1,45 @@
+name: Parents Auto Reminder
+
+on:
+  workflow_dispatch:
+    inputs:
+      mock_datetime:
+        description: "模拟北京时间（格式 YYYY-MM-DD HH:MM，留空则使用真实时间）"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "演练模式（勾选后仅在日志打印匹配结果，不发微信）"
+        required: false
+        default: false
+        type: boolean
+      force_id:
+        description: "强制立即推送指定提醒 ID（留空则按正常时间规则匹配）"
+        required: false
+        default: ""
+        type: string
+
+jobs:
+  remind:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run reminder script
+        env:
+          PYTHONUTF8: "1"
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+          MOCK_DATETIME: ${{ github.event.inputs.mock_datetime }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          FORCE_ID: ${{ github.event.inputs.force_id }}
+        run: python remind.py
